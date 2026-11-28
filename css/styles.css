@@ -1204,7 +1204,13 @@ input::placeholder,
 }
 
 /* 12b. Visitor greeting: remembered name, visit count and time on page */
+/* Shown only when the inline <head> script marks the page with .js, so the
+   card takes its space before first paint instead of shifting content later. */
 .visitor {
+  display: none;
+}
+
+.js .visitor {
   display: grid;
   gap: var(--space-3);
   max-width: 480px;
@@ -1218,6 +1224,8 @@ input::placeholder,
 }
 
 .visitor-greeting {
+  min-height: 1.6em;
+  line-height: 1.6;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -1494,22 +1502,28 @@ select {
     order: 3;
   }
 
-  .site-header:not(.is-enhanced) {
+  :root:not(.js) .site-header {
     position: relative;
     top: var(--space-4);
     flex-wrap: nowrap;
     border-radius: var(--radius-card);
   }
 
-  .site-header:not(.is-enhanced) nav {
+  :root:not(.js) .site-header nav {
     position: static;
     width: 100%;
     box-shadow: none;
     border: 0;
   }
 
-  .site-header:not(.is-enhanced) + main .hero {
+  :root:not(.js) .site-header + main .hero {
     padding-top: var(--space-16);
+  }
+
+  /* With JavaScript, the nav stays collapsed from first paint until script.js
+     takes over the menu, so the page never jumps when the header compacts. */
+  .js .site-header:not(.is-enhanced) nav {
+    display: none;
   }
 
   .menu-toggle {
@@ -1527,7 +1541,7 @@ select {
     flex-basis: 44px;
   }
 
-  .site-header:not(.is-enhanced) .header-bar {
+  :root:not(.js) .site-header .header-bar {
     flex-wrap: wrap;
     border-radius: var(--radius-card);
   }

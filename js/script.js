@@ -510,7 +510,6 @@ const visitorCopy = isArabic
       nameInvalid: "Use letters, spaces, hyphens or apostrophes only.",
     };
 
-const visitor = document.querySelector("#visitor");
 const visitorGreeting = document.querySelector("#visitor-greeting");
 const visitorForm = document.querySelector("#visitor-form");
 const visitorInput = document.querySelector("#visitor-name");
@@ -628,7 +627,6 @@ document.addEventListener("visibilitychange", () => {
 setInterval(renderTimer, 1000);
 
 renderVisitor();
-visitor.hidden = false;
 
 /* ------------------------------------------------------------------------
  * GitHub repositories (Assignment 3: API integration, filter + sort)

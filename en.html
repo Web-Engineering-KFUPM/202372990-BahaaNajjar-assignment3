@@ -41,6 +41,8 @@
           (saved !== "light" &&
             matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
+        // Lets CSS reserve space for script-built parts (no layout shift).
+        document.documentElement.classList.add("js");
       })();
     </script>
     <link rel="stylesheet" href="css/styles.css" />
@@ -115,8 +117,8 @@
         </div>
 
         <!-- Visitor greeting: script.js remembers the name and visit count and
-             times this visit. Hidden without JavaScript because it needs storage. -->
-        <div class="visitor" id="visitor" hidden>
+             times this visit. CSS shows it only when JavaScript runs. -->
+        <div class="visitor" id="visitor">
           <p class="visitor-greeting" id="visitor-greeting" aria-live="polite"></p>
           <p class="metadata">
             <span id="visit-count"></span> ·
