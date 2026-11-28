@@ -1,5 +1,5 @@
 // Responsive layout, runtime health, and markup / accessibility hygiene.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import { LOCALES, isMobileLayout, openPage, trackErrors } from "./helpers.js";
 
 const WIDTHS = [360, 390, 768, 1024, 1440];

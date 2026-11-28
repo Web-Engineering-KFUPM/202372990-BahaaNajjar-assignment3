@@ -1,6 +1,6 @@
 // Brand identity elements (docs/design-docs.md §19) and the behaviors added after
 // the code review: narrow header, debounced announcements, rapid theme toggles.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import { LOCALES, chip, searchBox, openPage, trackErrors } from "./helpers.js";
 
 /** Computed style of a pseudo-element, since Playwright can't locate ::before/::after. */

@@ -1,5 +1,5 @@
 // Reduced motion: every feature works and nothing animates.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import {
   CATEGORY_PROJECTS,
   COLORS,

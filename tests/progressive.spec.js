@@ -1,5 +1,5 @@
 // Progressive enhancement: the page must be complete and honest without JavaScript.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import { LOCALES, SLUGS, expectProjects } from "./helpers.js";
 
 test.use({ javaScriptEnabled: false });
@@ -52,7 +52,7 @@ for (const locale of LOCALES) {
       // And they still work as plain anchors.
       await page
         .locator("#navigation")
-        .getByRole("link", { name: locale.navLinks[1], exact: true })
+        .getByRole("link", { name: locale.navLinks[2], exact: true })
         .click();
       await expect(page).toHaveURL(/#about$/);
     });

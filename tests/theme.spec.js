@@ -1,5 +1,5 @@
 // Theme toggle: OS preference, localStorage persistence, first paint, and failure handling.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import { COLORS, LOCALES, openPage, trackErrors, waitForEnhancement } from "./helpers.js";
 
 const html = (page) => page.locator("html");

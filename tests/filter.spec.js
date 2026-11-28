@@ -1,5 +1,5 @@
 // Project filter chips + live search: dynamic content and user feedback.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import {
   CATEGORY_PROJECTS,
   LOCALES,

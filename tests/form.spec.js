@@ -1,5 +1,5 @@
 // Contact form: client-side validation, error messages, and the animated status.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import { LOCALES, openPage } from "./helpers.js";
 
 const FIELDS = ["name", "email", "message"];

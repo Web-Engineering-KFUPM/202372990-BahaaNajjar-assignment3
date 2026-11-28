@@ -1,5 +1,5 @@
 // Header navigation, mobile menu, project disclosures, language switch, skip link, footer.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import { LOCALES, isMobileLayout, openPage, tabKey } from "./helpers.js";
 
 for (const locale of LOCALES) {
@@ -32,8 +32,9 @@ for (const locale of LOCALES) {
 
       for (const [index, id] of [
         [0, "projects"],
-        [1, "about"],
-        [2, "contact"],
+        [1, "github"],
+        [2, "about"],
+        [3, "contact"],
       ]) {
         test(`the "${locale.navLinks[index]}" link scrolls to #${id} and focuses it`, async ({ page }) => {
           await navLink(page, index).click();
@@ -94,7 +95,7 @@ for (const locale of LOCALES) {
 
       test("a nav link closes the menu and moves focus to its section", async ({ page }) => {
         await menuButton(page).click();
-        await navLink(page, 1).click();
+        await navLink(page, 2).click();
 
         await expect(page).toHaveURL(/#about$/);
         await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
@@ -109,7 +110,7 @@ for (const locale of LOCALES) {
 
         test("a nav link lands on its section", async ({ page }) => {
           await menuButton(page).click();
-          await navLink(page, 1).click();
+          await navLink(page, 2).click();
           await expect(nav(page)).toBeHidden();
           await expect(page.locator("#about")).toBeInViewport();
         });
