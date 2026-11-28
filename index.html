@@ -70,7 +70,7 @@
           القائمة <span class="menu-lines" aria-hidden="true"></span>
         </button>
         <nav id="navigation" aria-label="التنقل الرئيسي">
-          <a href="#projects">المشاريع</a><a href="#about">عني</a
+          <a href="#projects">المشاريع</a><a href="#github">GitHub</a><a href="#about">عني</a
           ><a class="nav-contact" href="#contact">لنتحدث</a>
         </nav>
       </div>
@@ -112,6 +112,38 @@
         <div class="action-group">
           <a class="button button-primary" href="#projects">شاهد أعمالي</a
           ><a class="button button-secondary" href="#contact">تواصل معي</a>
+        </div>
+
+        <!-- Visitor greeting: script.js remembers the name and visit count and
+             times this visit. Hidden without JavaScript because it needs storage. -->
+        <div class="visitor" id="visitor" hidden>
+          <p class="visitor-greeting" id="visitor-greeting" aria-live="polite"></p>
+          <p class="metadata">
+            <span id="visit-count"></span> ·
+            <span id="visit-timer-label">مدة بقائك في الصفحة</span>
+            <span id="visit-timer" role="timer" dir="ltr">00:00</span>
+          </p>
+          <form class="visitor-form" id="visitor-form" novalidate>
+            <label for="visitor-name">بماذا أناديك؟</label>
+            <div class="visitor-row">
+              <input
+                id="visitor-name"
+                name="visitor-name"
+                type="text"
+                dir="auto"
+                autocomplete="given-name"
+                placeholder="اسمك الأول"
+                maxlength="40"
+                aria-describedby="visitor-name-error"
+              /><button class="button button-secondary" type="submit">
+                حفظ
+              </button>
+            </div>
+            <p class="field-error" id="visitor-name-error"></p>
+          </form>
+          <button class="visitor-forget" type="button" id="visitor-forget" hidden>
+            لست أنت؟ انسَ اسمي
+          </button>
         </div>
 
         <a class="scroll-cue" href="#projects"
@@ -474,6 +506,73 @@
           </button>
         </div>
       </section>
+      <!-- Live repositories from the GitHub REST API, rendered by script.js. -->
+      <section
+        id="github"
+        class="section container section-bordered"
+        aria-labelledby="github-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="metadata">مباشرة من واجهة GitHub البرمجية</p>
+            <h2 id="github-title">جديدي على GitHub.</h2>
+          </div>
+          <a
+            class="text-link"
+            href="https://github.com/0xffvirus?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            >كل المستودعات <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="repo-tools" id="repo-tools" hidden>
+          <div class="field">
+            <label for="repo-language">اللغة</label>
+            <select id="repo-language" aria-controls="repo-grid">
+              <option value="all">كل اللغات</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="repo-sort">الترتيب</label>
+            <select id="repo-sort" aria-controls="repo-grid">
+              <option value="updated">آخر تحديث</option>
+              <option value="created">الأحدث إنشاءً</option>
+              <option value="stars">الأكثر نجومًا</option>
+              <option value="name">الاسم (A–Z)</option>
+            </select>
+          </div>
+        </div>
+        <p
+          id="repo-status"
+          class="repo-status metadata"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></p>
+        <ul class="repo-grid" id="repo-grid"></ul>
+        <button
+          class="button button-secondary repo-more"
+          type="button"
+          id="repo-more"
+          aria-controls="repo-grid"
+          hidden
+        ></button>
+        <div class="repo-error" id="repo-error" hidden>
+          <button class="button button-primary" type="button" id="repo-retry">
+            حاول مجددًا
+          </button>
+          <a
+            class="text-link"
+            href="https://github.com/0xffvirus?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            >تصفّحها على GitHub <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <noscript
+          ><p class="form-note">فعّل JavaScript لعرض أحدث مستودعاتي، أو تصفّحها على GitHub.</p></noscript
+        >
+      </section>
       <section
         id="about"
         class="section container section-bordered"
@@ -484,7 +583,7 @@
             <h2 id="about-title">تعرّف عليّ.</h2>
             <img
               class="about-portrait"
-              src="assets/images/bahaa.png"
+              src="assets/images/bahaa.webp"
               alt="صورة شخصية لبهاء نجار"
               width="800"
               height="800"

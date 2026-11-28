@@ -1203,6 +1203,180 @@ input::placeholder,
   align-items: center;
 }
 
+/* 12b. Visitor greeting: remembered name, visit count and time on page */
+.visitor {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 480px;
+  margin: var(--space-10) auto 0;
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  text-align: start;
+}
+
+.visitor-greeting {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.visitor-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.visitor-row input {
+  flex: 1;
+  min-height: 44px;
+  padding-block: var(--space-2);
+}
+
+.visitor-row .button {
+  min-height: 44px;
+  padding-inline: var(--space-5);
+}
+
+.visitor-forget {
+  justify-self: start;
+  min-height: 44px;
+  font-size: var(--font-meta);
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 12c. GitHub repositories (live data from the GitHub REST API) */
+.repo-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-width: 560px;
+  margin-bottom: var(--space-4);
+}
+
+.repo-tools .field {
+  margin-bottom: 0;
+}
+
+select {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4) var(--space-10);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-small);
+  color: var(--color-text);
+  background: var(--color-surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858585' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right var(--space-4) center / 18px;
+  font-size: 16px;
+  appearance: none;
+}
+
+[dir="rtl"] select {
+  background-position: left var(--space-4) center;
+}
+
+.repo-status {
+  margin-bottom: var(--space-6);
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.repo-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  transition:
+    transform var(--duration-ui) var(--ease-ui),
+    box-shadow var(--duration-ui);
+}
+
+.repo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.repo-name {
+  font-size: var(--font-card);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.repo-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-meta);
+  line-height: 1.6;
+}
+
+.repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* The brand diamond marks the language, matching the filter chips. */
+.repo-language {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.repo-language::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.repo-card.is-skeleton {
+  min-height: 168px;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-surface-subtle),
+      transparent
+    )
+    0 0 / 200% 100% var(--color-surface);
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.repo-more {
+  margin-top: var(--space-6);
+}
+
+.repo-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
 /* 13. Arabic and right-to-left adjustments */
 [dir="rtl"] body {
   font-family: var(--font-arabic);
@@ -1369,6 +1543,10 @@ input::placeholder,
 
 /* 15. Tablet layout — subgrid keeps neighboring project rows aligned */
 @media (min-width: 768px) {
+  .repo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   :root {
     --gutter: 32px;
     --section-space: 64px;
@@ -1427,6 +1605,10 @@ input::placeholder,
 
   .form-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .repo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .project-tools {
@@ -1549,6 +1731,7 @@ input::placeholder,
   }
 
   .button:hover,
+  .repo-card:hover,
   .project-cover:hover img {
     transform: none;
   }
