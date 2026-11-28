@@ -817,3 +817,13 @@ Pattern assets are copied into `assets/images/brand/patterns/` (about 2 KB each)
 - **Section labels and numbered eyebrows.** The owner removed eyebrows in Assignment 1 (§15).
 - The **brand social-post image** is not used, because it still contains placeholder copy ("[One-line promise]").
 
+
+## 20. Assignment 3 additions — 2026-11-28
+
+New components follow the existing tokens, so they need no new colors.
+
+- **Visitor card** (`.visitor`): a surface card under the hero actions, max 480px wide, 24px radius, soft shadow. It holds a bold greeting line, a metadata line (visit number and a `mm:ss` timer), and an inline name field with a compact 44px secondary button. It is shown only when `<html>` has `.js`, which the pre-paint script sets, so its space is reserved before first paint.
+- **Repository card** (`.repo-card`): a bordered surface card with the name as a card title plus ↗, a secondary-color description, and a metadata row. The language carries the brand diamond (filled), matching the filter chips. Hover lifts 2px, the same as buttons, and reduced motion disables it. Grid: one column, two from 768px, three from 1024px.
+- **Skeleton** (`.repo-card.is-skeleton`): the card shape with a soft shimmer between `--color-surface` and `--color-surface-subtle`. No shimmer under reduced motion.
+- **Select** (`select`): the same box as inputs (52px, control border, 12px radius) with a gray chevron, mirrored to the left in Arabic.
+- **Header nav, JS-on, mobile:** the compact header now applies from the first paint (`.js .site-header`), which removed a 278px layout jump.

@@ -1,39 +1,37 @@
-# Bahaa Najjar — Interactive Portfolio (SWE363 Assignment 2)
+# Bahaa Najjar — Portfolio with Advanced Functionality (SWE363 Assignment 3)
 
-A responsive, bilingual (Arabic/English) personal portfolio built with plain HTML, CSS, and JavaScript. Assignment 2 extends the Assignment 1 site with interactive project browsing, a saved light/dark theme, animated feedback, and an automated cross-browser test suite.
+A responsive, bilingual (Arabic/English) personal portfolio built with plain HTML, CSS and JavaScript. Assignment 3 adds live data from the GitHub API with filtering and sorting, a visitor greeting that remembers the visitor and times the visit, and a performance pass that cut the assets from 22 MB to 1 MB and removed a large layout shift on mobile.
 
 | | |
 | --- | --- |
 | **Student** | Bahaa Mamdouh Najjar · ID `202372990` |
-| **Course** | SWE363 — Assignment 2: Interactive Features |
-| **Repository** | `202372990-bahaanajjar-assignment2` (public) |
-| **Live demo** | Not deployed yet. Optional: add a GitHub Pages link here. |
+| **Course** | SWE363 — Assignment 3: Advanced Functionality |
+| **Repository** | [`202372990-BahaaNajjar-assignment3`](https://github.com/Web-Engineering-KFUPM/202372990-BahaaNajjar-assignment3) (public) |
+| **Live demo** | <https://web-engineering-kfupm.github.io/202372990-BahaaNajjar-assignment3/> (Arabic) · [English](https://web-engineering-kfupm.github.io/202372990-BahaaNajjar-assignment3/en.html) |
 
-## What's new in Assignment 2
+## What's new in Assignment 3
 
 | Requirement | Feature |
 | --- | --- |
-| **Dynamic content** | Filter projects with category chips (All, Web, Mobile, Games, AI) and a **live search** that updates while you type. It searches titles, descriptions, technologies and notes in both languages, and ignores accents and Arabic diacritics and hamza variants. |
-| **Data handling** | **Light/dark theme saved in `localStorage`.** The first visit follows your OS setting; your choice is remembered across visits and across both languages, with no flash on load. |
-| **Animation** | Filtered cards fade in with a short stagger, the theme cross-fades, and form messages slide in. Hero entrance, scroll reveals and hover effects carry over from A1. All of it respects "reduce motion". |
-| **Error handling & feedback** | Live result count, a "no projects match" empty state with **Reset filters**, field-level form errors with focus on the first problem, and a clear confirmation that the demo form sent nothing. |
-| **AI enhancement** | Claude Code assisted with planning, implementation, tests and documentation. See [AI use](#ai-use). |
-| **Brand identity** | Elements from my own brand guidelines: the brand dark palette, the *Echo* pattern (my logo's frame) in the hero, diamond markers in the filters and Experience timeline, an app icon, and link-preview images. |
-| **Testing** | Playwright end-to-end tests on Chromium, Firefox and WebKit, desktop and mobile. |
+| **API integration** (§2) | **Fresh from GitHub:** my public repositories, loaded live from the GitHub REST API. It shows skeleton cards while loading and caches results for 15 minutes. Failures get specific, friendly messages (offline, timeout, rate limit with the reset time, server error), a **Try again** button and a link to GitHub. If a refresh fails, the last saved list is shown instead. |
+| **Complex logic** (§3) | Repositories can be **filtered by language and sorted** (recently updated, newest, most stars, name). The language list is built from the data, with counts. A **greeting** changes with the time of day, whether you saved a name, and whether it's your first visit. A **visit counter** counts each tab session once, and a **time-on-page timer** pauses while the tab is hidden. The **name check** accepts any script, including Arabic. The project filter + search and the validated contact form carry over from A2. |
+| **State management** (§4) | Saved in `localStorage`: the visitor's name (which also pre-fills the contact form), the visit count, the repository filter and sort, the API cache, and the light/dark theme. Saved values are validated on load, and blocked storage never breaks the page. |
+| **Performance** (§5) | Lighthouse mobile performance went from 74–81 to 90–96, with layout shift (CLS) down from 0.34 to about 0. Accessibility, Best Practices and SEO all score 100. The portrait moved from a 504 KB PNG to a 36 KB WebP, and about 21 MB of unused images and fonts were removed. Details: [technical documentation §11](docs/technical-documentation.md#11-performance-a3-5). |
+| **Testing** | 1,187 passing Playwright tests on Chromium, Firefox, WebKit, Pixel 7 and iPhone 14. The GitHub API is mocked, so runs are deterministic. |
 
-Carried over from Assignment 1: Arabic (default) and English pages with a section-preserving language switch, accessible mobile menu, expandable project notes, responsive WebP screenshots, and a skip link.
+Carried over from Assignments 1 and 2: Arabic (default) and English pages, project filter chips and accent-insensitive live search, a saved light/dark theme, animations that respect reduced motion, form validation, brand identity, an accessible mobile menu and a skip link.
 
 ## Run locally
 
-The site has **no dependencies and no build step**.
+The site has **no dependencies and no build step**. It needs an internet connection only for the GitHub section.
 
 **Option A: just open it.** Double-click `index.html` (Arabic) or `en.html` (English).
 
-**Option B: local server** (recommended; matches how it's hosted). Node.js 18+:
+**Option B: local server** (recommended; matches how it's hosted). Node.js 20+:
 
 ```sh
-git clone https://github.com/Web-Engineering-KFUPM/202372990-bahaanajjar-assignment2.git
-cd 202372990-bahaanajjar-assignment2
+git clone https://github.com/Web-Engineering-KFUPM/202372990-BahaaNajjar-assignment3.git
+cd 202372990-BahaaNajjar-assignment3
 npm start                  # node scripts/serve.mjs 4173 — no install needed
 ```
 
@@ -41,11 +39,12 @@ Or with Python: `python3 -m http.server 4173`. Then open <http://127.0.0.1:4173>
 
 ## Using the site
 
-- **Browse projects:** pick a category chip, or type in **Search projects** (try `Flutter`, `game`, `Supabase`, or `لعبة`). The count under the toolbar updates as you go. If nothing matches, press **Reset filters**.
-- **Project details:** select a cover image or **Behind the project** to expand its notes and links.
-- **Theme:** the moon/sun button at the top right switches light and dark. Your choice is saved.
-- **Language:** the `EN` / `ع` button switches language and keeps your place on the page.
-- **Contact:** the form checks your input in the browser only; **nothing is sent**. Use the email link to actually get in touch.
+- **Say hello:** the card under the hero buttons greets you. Type your first name and press **Save**: the site remembers it, welcomes you back next time, and fills it into the contact form. **Not you? Forget my name** clears it. The card also shows your visit number and how long you've been on the page.
+- **GitHub repositories:** in **GitHub** (header link), choose a **Language** and a **Sort by** order. Your choice is remembered. **Show all** reveals every repository. If GitHub can't be reached, the message says why; press **Try again** or follow the link to GitHub.
+- **Browse projects:** pick a category chip, or type in **Search projects** (try `Flutter`, `game`, or `لعبة`). **Reset filters** appears when nothing matches.
+- **Project details:** select a cover image or **Behind the project**.
+- **Theme and language:** the moon/sun button switches light and dark (saved). `EN` / `ع` switches language and keeps your place.
+- **Contact:** the form checks your input in the browser only, and **nothing is sent**. Use the email link to actually get in touch.
 
 ## Run the tests
 
@@ -57,7 +56,7 @@ npm run test:chromium    # faster: one browser
 npm run test:report      # open the HTML report
 ```
 
-Playwright starts the local server automatically. What each spec covers is listed in [technical documentation §10](docs/technical-documentation.md#10-testing).
+Playwright starts the local server automatically. What each spec covers is listed in [technical documentation §13](docs/technical-documentation.md#13-testing).
 
 ## Project structure
 
@@ -65,15 +64,14 @@ Playwright starts the local server automatically. What each spec covers is liste
 ├── index.html                 Arabic page (default)
 ├── en.html                    English page
 ├── css/styles.css             Design tokens (light + dark), components, responsive rules
-├── js/script.js               Menu, disclosures, filters/search, form, theme, motion
+├── js/script.js               Menu, filters/search, form, visitor greeting, GitHub feed, theme, motion
 ├── assets/
-│   ├── images/                Portrait, brand logos, project screenshots (WebP)
-│   └── font/                  Local Thmanyah fonts for Arabic
-├── tests/                     Playwright end-to-end specs
+│   ├── images/                Portrait (WebP), brand logos, project screenshots (WebP)
+│   └── font/                  The three Thmanyah Sans WOFF2 files used by the Arabic page
+├── tests/                     Playwright end-to-end specs (+ fixtures.js: GitHub API mock)
 ├── scripts/
 │   ├── serve.mjs              Zero-dependency static server
-│   ├── make-og-images.mjs     Renders link-preview images from og-image.html
-│   └── optimize_screenshots.py  Regenerates WebP variants (needs Pillow)
+│   └── make-og-images.mjs     Renders link-preview images from og-image.html
 ├── docs/
 │   ├── ai-usage-report.md     AI usage report, usage log and declaration
 │   ├── technical-documentation.md
@@ -86,27 +84,26 @@ Playwright starts the local server automatically. What each spec covers is liste
 
 ## Deploying
 
-The site is static: GitHub Pages, Netlify or Vercel can serve the repository root as-is. After deploying, change the two `og:image` tags to absolute URLs (for example `https://<you>.github.io/<repo>/assets/images/brand/og-en.png`), so LinkedIn and WhatsApp show the preview image.
+The site is static and served by **GitHub Pages** from the `main` branch root (*Settings → Pages*). Any static host works. If the address changes, update the absolute `canonical`, `hreflang`, `og:url` and `og:image` URLs in both HTML files.
 
 ## Editing content
 
-Project facts, links and translations live in the HTML. **Edit both `index.html` and `en.html`.** To add a project, copy an `<article class="project">`, set its `data-categories` (any of `web mobile games ai`, space-separated), and give the cover link and `<details>` a matching id. The filter and search pick it up automatically.
-
-To replace a screenshot, follow [`assets/images/projects/README.md`](assets/images/projects/README.md) and regenerate the WebP files with `scripts/optimize_screenshots.py`.
+Project facts, links and translations live in the HTML. **Edit both `index.html` and `en.html`.** To add a project, copy an `<article class="project">`, set its `data-categories` (any of `web mobile games ai`), and give the cover link and `<details>` a matching id. GitHub repositories need no editing: new public repos appear automatically within 15 minutes. To show another account, change `GITHUB_USER` in `js/script.js`.
 
 ## AI use
 
-I used **Claude Code (Claude Opus 5.5)** in the terminal, together with my own Claude Code skills and agents (the *soft-mono-design* design-system skill, and *test-engineer* and *code-reviewer* agents):
+I used **Claude Code (Claude Opus 5.5)** in the terminal, along with my own Claude Code agents:
 
-- **Planning:** checking the Assignment 1 site against every Assignment 2 requirement and listing the gaps.
-- **Code:** implementing the filter and search, the theme, and the status animation.
-- **Tests:** writing the Playwright suite.
-- **Review and docs:** reviewing the code and drafting these docs.
+- **Planning:** checking the Assignment 2 site against every Assignment 3 requirement and proposing features. I chose which ones to build.
+- **Code:** the GitHub feed, the visitor card, and the storage guard.
+- **Tests:** the API mock fixture and the new specs.
+- **Performance:** Lighthouse runs, and finding the source of the layout shift.
+- **Docs:** drafts of this README and the technical documentation.
 
-I made each product decision myself when asked: which features, categories, theme behavior, test tooling and git workflow to use. The full log, my edits and verification, and the declaration are in **[docs/ai-usage-report.md](docs/ai-usage-report.md)**. AI-assisted commits carry an `Assisted-by:` trailer.
+Everything is declared, with the full log and my verification, in **[docs/ai-usage-report.md](docs/ai-usage-report.md)**. AI-assisted commits carry an `Assisted-by:` trailer.
 
 ## Documentation
 
-- [Technical documentation](docs/technical-documentation.md): architecture, how each feature works, accessibility, performance, compatibility, testing
-- [Design decisions](docs/design-docs.md): tokens, components, the Assignment 2 additions (§18) and brand integration (§19)
+- [Technical documentation](docs/technical-documentation.md): architecture, the API integration, logic and state (§2–4), performance (§11), compatibility and testing
+- [Design decisions](docs/design-docs.md): tokens and components; Assignment 3 components in §20
 - [AI usage report](docs/ai-usage-report.md)
