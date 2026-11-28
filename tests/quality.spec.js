@@ -176,7 +176,16 @@ for (const locale of LOCALES) {
 
     test("the alternate-language link points at the other page", async ({ page }) => {
       await openPage(page, locale.file);
-      await expect(page.locator('link[rel="alternate"]')).toHaveAttribute("href", locale.otherFile);
+      // Absolute hreflang links (SEO): one per language plus x-default.
+      const other = locale.lang === "ar" ? "en" : "ar";
+      await expect(page.locator(`link[rel="alternate"][hreflang="${other}"]`)).toHaveAttribute(
+        "href",
+        new RegExp(`^https://.+/${locale.otherFile}$`),
+      );
+      await expect(page.locator(`link[rel="alternate"][hreflang="${locale.lang}"]`)).toHaveAttribute(
+        "href",
+        new RegExp(`^https://.+/${locale.file}$`),
+      );
       await expect(page.locator(".language-switch")).toHaveAttribute("hreflang", /^(ar|en)$/);
     });
   });

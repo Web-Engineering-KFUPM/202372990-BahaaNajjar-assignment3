@@ -68,8 +68,9 @@ for (const locale of LOCALES) {
       expect((await request.get(`/${touch}`)).status()).toBe(200);
 
       const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
-      expect(ogImage).toBe(`assets/images/brand/og-${locale.lang}.png`);
-      const png = await (await request.get(`/${ogImage}`)).body();
+      // Absolute for social crawlers; the same file is checked on the local server.
+      expect(ogImage).toMatch(new RegExp(`^https://.+/assets/images/brand/og-${locale.lang}\\.png$`));
+      const png = await (await request.get(`/${new URL(ogImage).pathname.split("/").slice(2).join("/")}`)).body();
       // PNG IHDR stores width and height as big-endian integers at bytes 16–23.
       expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
       await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute("content", "1200");
